@@ -77,7 +77,7 @@ export function StudyAtlas({ onOpen }: { onOpen: (slug: string) => void }) {
   // Like a phone keyboard: the district under the pointer lifts out, enlarged
   // and above the map, with its label above that, so the pointer never covers
   // what it is pointing at. Small districts are magnified the most.
-  const lifted = drawn?.districts.find((x) => x.name === (hover ?? picked));
+  const lifted = drawn?.districts.find((x) => x.name === hover);
   const pop = lifted
     ? (() => {
         const [[x0, y0], [x1, y1]] = lifted.box;
@@ -137,7 +137,7 @@ export function StudyAtlas({ onOpen }: { onOpen: (slug: string) => void }) {
       </div>
 
       <div className="atlas-grid">
-        <figure className="atlas-map" onPointerLeave={() => setHover(null)}>
+        <figure className="atlas-map">
           {drawn ? (
             <div className="atlas-stage">
             <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Pakistan's districts, lit by the number of studies in each. Select a district to list its studies.">
@@ -161,6 +161,7 @@ export function StudyAtlas({ onOpen }: { onOpen: (slug: string) => void }) {
                       toggle(x.name);
                     }}
                     onPointerEnter={() => setHover(x.name)}
+                    onPointerLeave={() => setHover(null)}
                   />
                 );
               })}
