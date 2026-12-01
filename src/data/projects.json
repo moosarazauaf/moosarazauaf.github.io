@@ -1043,5 +1043,133 @@
     "finding": "A 2022 fire burned about 4,000 ha of Pakistan's largest chilgoza pine forest; the main global forest-loss map records 0.3 ha of it, and the stands have not recovered.",
     "evidence": "Sentinel-2 and Sentinel-1, 2019 to 2025; MODIS active fire and burned area; Hansen Global Forest Change; ESA WorldCover",
     "check": "Sentinel-1 radar confirms the scar independently with a severity gradient absent in fire-free 2021; area reported across thresholds and search distances."
+  },
+  {
+    "slug": "kp-forest-biomass",
+    "kind": "Research project",
+    "year": "2026",
+    "place": {
+      "name": "Northern Khyber Pakhtunkhwa",
+      "lat": 35.05,
+      "lon": 72.8
+    },
+    "sites": [
+      {
+        "name": "Swat",
+        "district": "Swat",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 35.2,
+        "lon": 72.5
+      },
+      {
+        "name": "Upper Dir",
+        "district": "Upper Dir",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 35.4,
+        "lon": 72.1
+      },
+      {
+        "name": "Kohistan",
+        "district": "Kohistan",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 35.25,
+        "lon": 73.2
+      },
+      {
+        "name": "Shangla",
+        "district": "Shangla",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 34.85,
+        "lon": 72.75
+      },
+      {
+        "name": "Mansehra",
+        "district": "Mansehra",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 34.55,
+        "lon": 73.35
+      },
+      {
+        "name": "Battagram",
+        "district": "Battagram",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 34.75,
+        "lon": 73.1
+      },
+      {
+        "name": "Buner",
+        "district": "Buner",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 34.45,
+        "lon": 72.55
+      }
+    ],
+    "title": "Forest Biomass of Northern Khyber Pakhtunkhwa from GEDI Lidar, with Blocked Validation",
+    "description": "How much above-ground biomass do the Himalayan forests of Swat, Dir, Kohistan, Shangla and Mansehra hold, and how far can a satellite estimate be trusted? Using GEDI spaceborne lidar with Sentinel-1, Sentinel-2 and terrain, the study estimates about 151 Tg (124 to 178) over 894,000 ha. It tests two global canopy-height maps against GEDI and measures how much random cross-validation flatters the model.",
+    "highlights": [
+      "About 151 Tg of above-ground biomass (range 124 to 178) over 894,000 ha of forest, with district totals led by Swat (27.8 Tg), Upper Dir (21.7 Tg) and Mansehra (19.3 Tg)",
+      "Agrees with the GEDI L4B 1 km product at r = 0.74 over 3,135 mostly forested cells, reading 20 Mg/ha higher on average",
+      "The ETH canopy-height map follows GEDI better here than Meta's (r = 0.63 against 0.43); Meta reads about 14 m low. ETH was trained on GEDI heights, so the comparison is not neutral, and the study says so",
+      "Random cross-validation flattered the model only slightly: R2 fell from 0.33 to 0.32 under 10 km blocks for a spread sample, and from 0.33 to 0.30 for a dense one",
+      "Reports the model's weakness plainly: R2 is about 0.3 and RMSE is 75% of the mean, so the map supports district totals and not statements about single stands"
+    ],
+    "basis": [
+      "No field plots. Every number is relative to GEDI L4A, whose biomass models were not checked for Himalayan conifer and oak forest.",
+      "62% of the samples sit on slopes of 30 degrees or more, and mean GEDI biomass rises with slope. Some of that may be slope stretching the waveform, which would make the stock too high.",
+      "The stock depends on the forest definition: WorldCover gives 894,000 ha, and Hansen tree cover of at least 30% gives about 455,000 ha.",
+      "The range is an envelope from three measured error terms, not a confidence interval.",
+      "The model overpredicts sparse forest and underpredicts dense forest, so contrasts between districts are probably too small."
+    ],
+    "repoUrl": "https://github.com/moosarazauaf/kp-forest-biomass",
+    "liveUrl": "",
+    "image": "img/projects/kp-biomass-map.webp",
+    "gallery": [
+      {
+        "src": "img/projects/kp-biomass-map.webp",
+        "caption": "Above-ground biomass density of the forests of northern Khyber Pakhtunkhwa"
+      },
+      {
+        "src": "img/projects/kp-biomass-heights.webp",
+        "caption": "Two global canopy-height maps against GEDI rh98, by slope, and GEDI quality by slope"
+      },
+      {
+        "src": "img/projects/kp-biomass-cv.webp",
+        "caption": "Predicted against GEDI biomass under random and blocked validation, and skill against block size"
+      },
+      {
+        "src": "img/projects/kp-biomass-l4b.webp",
+        "caption": "This map against the GEDI L4B 1 km product, cells at least 70% forest"
+      }
+    ],
+    "tags": [
+      "GEDI lidar",
+      "Sentinel-2",
+      "Sentinel-1 SAR",
+      "Forest biomass",
+      "Canopy height",
+      "Random Forest",
+      "Spatial cross-validation",
+      "Google Earth Engine",
+      "Python"
+    ],
+    "metrics": [
+      {
+        "value": "151 Tg",
+        "label": "above-ground biomass (124 to 178)"
+      },
+      {
+        "value": "r = 0.74",
+        "label": "against GEDI L4B, 3,135 cells"
+      },
+      {
+        "value": "0.63 vs 0.43",
+        "label": "ETH and Meta height against GEDI"
+      }
+    ],
+    "theme": "Forests & fire",
+    "short": "KP forest biomass",
+    "finding": "The Himalayan forests of northern Khyber Pakhtunkhwa hold about 151 Tg of above-ground biomass (124 to 178), and the study shows how far that estimate can be trusted.",
+    "evidence": "GEDI L4A and L2A 2019 to 2025; Sentinel-1 and Sentinel-2 2021 to 2023; Copernicus DEM; ETH and Meta canopy height",
+    "check": "Random and spatially blocked cross-validation at 2 to 50 km, and comparison with the GEDI L4B 1 km product over 3,135 cells."
   }
 ]
