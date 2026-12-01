@@ -27,6 +27,7 @@ export const THEME_COLOR: Record<string, string> = {
   "Land change & carbon": "var(--veg)",
   "SAR methods": "var(--slate)",
   "Forests & fire": "var(--earth)",
+  Hydrology: "#2a8f86",
 };
 
 /** Sensors and archives, as opposed to methods and tools. Used to split a
@@ -40,6 +41,9 @@ const DATASETS = new Set([
   "GPM IMERG",
   "CHIRPS",
   "ERA5-Land",
+  "MODIS",
+  "GRDC-Caravan",
+  "GEDI lidar",
 ]);
 const TOOLS = new Set(["Google Earth Engine", "Python", "QGIS", "Streamlit"]);
 

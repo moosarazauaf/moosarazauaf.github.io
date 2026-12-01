@@ -1171,5 +1171,104 @@
     "finding": "The Himalayan forests of northern Khyber Pakhtunkhwa hold about 151 Tg of above-ground biomass (124 to 178), and the study shows how far that estimate can be trusted.",
     "evidence": "GEDI L4A and L2A 2019 to 2025; Sentinel-1 and Sentinel-2 2021 to 2023; Copernicus DEM; ETH and Meta canopy height",
     "check": "Random and spatially blocked cross-validation at 2 to 50 km, and comparison with the GEDI L4B 1 km product over 3,135 cells."
+  },
+  {
+    "slug": "hunza-hbv-emulator",
+    "kind": "Research project",
+    "year": "2026",
+    "place": {
+      "name": "Hunza River, Gilgit-Baltistan",
+      "lat": 36.3,
+      "lon": 74.8
+    },
+    "sites": [
+      {
+        "name": "Hunza",
+        "district": "Hunza",
+        "province": "Gilgit-Baltistan",
+        "lat": 36.5,
+        "lon": 74.9
+      },
+      {
+        "name": "Nagar",
+        "district": "Nagar",
+        "province": "Gilgit-Baltistan",
+        "lat": 36.2,
+        "lon": 74.6
+      }
+    ],
+    "title": "Modelling the Ungauged Hunza River: HBV Against LSTM on Nine Glacier-Fed Basins",
+    "description": "Daily flow records for the Hunza are not open, so the models were built and tested where gauges exist. A glacier and snow version of the HBV model and an LSTM were trained on nine glacier-fed basins in Canada, the Alps, Norway and New Zealand, tested as if each basin had no gauge, and then run for the 13,748 km2 Hunza basin. Simulated snow cover is checked against MODIS and simulated flow against published WAPDA means.",
+    "highlights": [
+      "HBV calibrated on 1990 to 2004 reaches a median KGE of 0.92 on 2005 to 2019; repeating the average year with no model already gives 0.85, and the study reports both",
+      "With each basin treated as ungauged, HBV with parameters from three similar basins reaches a median KGE of 0.81 and the LSTM 0.61; HBV wins in 7 of 9",
+      "For the Hunza, the nine transferred parameter sets give 219 to 354 m3/s, which contains the published 323 to 332 m3/s; the three-donor mean of 242 is about 25% too low",
+      "Every HBV run peaks in August, as published for this glacier-fed river; without the glacier term the flow falls to 152 m3/s and the peak moves to July",
+      "An LSTM emulator of HBV failed on one of two basins it had not seen and ran three times slower than compiled HBV, so it was not used for the Hunza"
+    ],
+    "basis": [
+      "No Pakistani discharge was available. The Hunza flow is compared only with published long-term means and the peak month, never day by day.",
+      "The Hunza basin is 2,100 m higher than the highest gauged basin, so every parameter transfer is an extrapolation.",
+      "Simulated snow cover follows MODIS in time (daily r = 0.79) but is too extensive by 0.30 of the basin, because the model has no snow redistribution and treats each elevation zone as fully covered or bare.",
+      "ERA5-Land precipitation over the Karakoram is probably too low and the model's unlimited glacier ice can compensate, so a correct mean flow would not prove a correct model.",
+      "Nine basins are enough for a careful process study and too few for general claims about LSTMs. The ungauged LSTM test used one seed per basin."
+    ],
+    "repoUrl": "https://github.com/moosarazauaf/hunza-hbv-emulator",
+    "liveUrl": "",
+    "image": "img/projects/hunza-hbv-hydrograph.webp",
+    "gallery": [
+      {
+        "src": "img/projects/hunza-hbv-hydrograph.webp",
+        "caption": "Simulated monthly flow of the Hunza at Dainyor Bridge, with published annual means"
+      },
+      {
+        "src": "img/projects/hunza-hbv-kge.webp",
+        "caption": "Skill in nine gauged basins: calibrated, validated, and treated as ungauged"
+      },
+      {
+        "src": "img/projects/hunza-hbv-snow.webp",
+        "caption": "Snow-covered fraction of the Hunza basin, model against MODIS"
+      },
+      {
+        "src": "img/projects/hunza-hbv-validation.webp",
+        "caption": "Observed, HBV and LSTM discharge in 2010, a year not used for training"
+      },
+      {
+        "src": "img/projects/hunza-hbv-emulator.webp",
+        "caption": "The LSTM emulator of HBV on two basins it never saw: one success, one failure"
+      }
+    ],
+    "tags": [
+      "HBV",
+      "LSTM",
+      "Hydrological modelling",
+      "Ungauged basins",
+      "ERA5-Land",
+      "MODIS",
+      "GRDC-Caravan",
+      "Glacier hydrology",
+      "PyTorch",
+      "Google Earth Engine",
+      "Python"
+    ],
+    "metrics": [
+      {
+        "value": "0.92",
+        "label": "median KGE, validation (average year 0.85)"
+      },
+      {
+        "value": "0.81 vs 0.61",
+        "label": "HBV and LSTM, treated as ungauged"
+      },
+      {
+        "value": "219 to 354",
+        "label": "m3/s simulated, 323 to 332 published"
+      }
+    ],
+    "theme": "Hydrology",
+    "short": "Hunza HBV and LSTM",
+    "finding": "When each basin is treated as ungauged, HBV with borrowed parameters beats an LSTM in 7 of 9 glacier-fed basins. Transferred to the Hunza, it gets the August peak right and brackets the published mean flow.",
+    "evidence": "GRDC-Caravan discharge 1989 to 2019 for nine basins; ERA5-Land; MODIS MOD10A1 2001 to 2023; GLIMS; Copernicus DEM",
+    "check": "Separate validation years, an average-year benchmark, leave-one-basin-out tests, MODIS snow cover and published WAPDA mean flow."
   }
 ]
