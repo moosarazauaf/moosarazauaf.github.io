@@ -1401,5 +1401,95 @@
     "finding": "A Sentinel-1 flood U-Net halves its skill on Pakistan, a country it never saw, and only just beats a tuned radar threshold there. Pakistan is one of the two hardest of 11 countries.",
     "evidence": "Sen1Floods11 hand labels, 446 Sentinel-1 chips from 11 countries; 28 Pakistan chips from 28 June 2017",
     "check": "Pakistan held out entirely, three seeds, leave-one-country-out over all 11 countries, thresholds tuned on the same training data, paired bootstrap over chips."
+  },
+  {
+    "slug": "quetta-insar-subsidence",
+    "kind": "Research project",
+    "year": "2026",
+    "place": {
+      "name": "Quetta valley, Balochistan",
+      "lat": 30.19,
+      "lon": 67.0
+    },
+    "sites": [
+      {
+        "name": "Quetta",
+        "district": "Quetta",
+        "province": "Balochistan",
+        "lat": 30.19,
+        "lon": 67.0
+      }
+    ],
+    "title": "How Fast Is Quetta Sinking? Sentinel-1 InSAR 2019 to 2025, and Why the Answer Depends on the Interferograms",
+    "description": "Quetta's valley aquifer has been pumped for decades and the city is sinking. Ascending and descending Sentinel-1 time series from public COMET LiCSAR interferograms and LiCSBAS give vertical motion from 2019 to 2025, checked against published GPS. The same interferograms, combined in two standard ways, give peak rates that differ by a factor of 1.6, and the study shows where each combination fails.",
+    "highlights": [
+      "The centre of the valley is sinking at 12 to 19 cm a year; continuous GNSS at the university measured 16.6 cm a year for 2016 to 2022, inside that range",
+      "Single interferograms spanning a year see 63 to 79 mm/yr at the fastest GPS stations; pairs of 6 to 24 days see 117 to 169, before any time-series inversion",
+      "Mixing both kinds, the LiCSBAS default, masks the fastest part of the city: within 1 km of three stations only 63 to 97 of 295 pixels survive",
+      "Short pairs alone carry an elevation-linked bias: stable bedrock 500 m above the reference appears to rise by up to 7 mm/yr",
+      "Buildings on ground sinking faster than 5 cm/yr: 68,145 or 256,765 depending on the network, so exposure numbers depend on method as much as on ground"
+    ],
+    "basis": [
+      "No atmospheric correction (GACOS or ERA5) was applied, and the elevation bias of the short network suggests one is needed.",
+      "GPS ends in 2016, three years before the InSAR starts; the only overlapping GNSS rate is one station.",
+      "The north component of motion is assumed to be zero, since only two look directions are available.",
+      "The cause of the long-pair underestimate, lost phase cycles in the decorrelated city centre, is likely but was not tested directly.",
+      "LiCSAR pixels are about 100 m, so nothing here applies to single buildings, and fast uniform sinking is not the same as damage."
+    ],
+    "repoUrl": "https://github.com/moosarazauaf/quetta-insar-subsidence",
+    "liveUrl": "",
+    "image": "img/projects/quetta-insar-map.webp",
+    "gallery": [
+      {
+        "src": "img/projects/quetta-insar-map.webp",
+        "caption": "Vertical velocity of the Quetta valley from two interferogram networks; grey has no valid data"
+      },
+      {
+        "src": "img/projects/quetta-insar-gps.webp",
+        "caption": "InSAR against published GPS and GNSS at five stations"
+      },
+      {
+        "src": "img/projects/quetta-insar-height.webp",
+        "caption": "Velocity against elevation: stable bedrock should sit at zero"
+      },
+      {
+        "src": "img/projects/quetta-insar-timeseries.webp",
+        "caption": "Vertical displacement at the fastest point of each network, both tracks"
+      },
+      {
+        "src": "img/projects/quetta-insar-exposure.webp",
+        "caption": "Buildings and roads on fast-sinking ground, by network"
+      }
+    ],
+    "tags": [
+      "Sentinel-1 SAR",
+      "COMET LiCSAR",
+      "InSAR time series",
+      "LiCSBAS",
+      "Land subsidence",
+      "GNSS validation",
+      "Open Buildings",
+      "GRACE",
+      "Python"
+    ],
+    "metrics": [
+      {
+        "value": "12 to 19 cm/yr",
+        "label": "peak sinking, two networks (GNSS 16.6)"
+      },
+      {
+        "value": "71 vs 169",
+        "label": "mm/yr at QTIT, annual and short pairs"
+      },
+      {
+        "value": "68k to 257k",
+        "label": "buildings sinking > 5 cm/yr"
+      }
+    ],
+    "theme": "SAR methods",
+    "short": "Quetta subsidence InSAR",
+    "finding": "Quetta's centre is sinking 12 to 19 cm a year, and the rate an InSAR study reports depends on which interferograms it combines: year-long pairs see half the motion and the default mix masks the fastest ground.",
+    "evidence": "COMET LiCSAR interferograms 2019 to 2025, ascending and descending (713 pairs); GPS and GNSS from Kakar et al. 2020 and 2024; Open Buildings v3; OSM roads; GRACE",
+    "check": "Two interferogram networks compared, single-pair rates without inversion, five GPS stations and one GNSS rate, velocity against elevation over stable bedrock."
   }
 ]
