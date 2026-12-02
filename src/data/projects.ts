@@ -44,6 +44,7 @@ const DATASETS = new Set([
   "MODIS",
   "GRDC-Caravan",
   "GEDI lidar",
+  "Sen1Floods11",
 ]);
 const TOOLS = new Set(["Google Earth Engine", "Python", "QGIS", "Streamlit"]);
 

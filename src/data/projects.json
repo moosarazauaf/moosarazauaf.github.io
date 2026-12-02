@@ -1270,5 +1270,136 @@
     "finding": "When each basin is treated as ungauged, HBV with borrowed parameters beats an LSTM in 7 of 9 glacier-fed basins. Transferred to the Hunza, it gets the August peak right and brackets the published mean flow.",
     "evidence": "GRDC-Caravan discharge 1989 to 2019 for nine basins; ERA5-Land; MODIS MOD10A1 2001 to 2023; GLIMS; Copernicus DEM",
     "check": "Separate validation years, an average-year benchmark, leave-one-basin-out tests, MODIS snow cover and published WAPDA mean flow."
+  },
+  {
+    "slug": "pakistan-flood-unet",
+    "kind": "Research project",
+    "year": "2026",
+    "place": {
+      "name": "Indus floodplain, Punjab and Khyber Pakhtunkhwa",
+      "lat": 31.6,
+      "lon": 71.3
+    },
+    "sites": [
+      {
+        "name": "Mianwali",
+        "district": "Mianwali",
+        "province": "Punjab",
+        "lat": 32.6,
+        "lon": 71.55
+      },
+      {
+        "name": "Muzaffargarh",
+        "district": "Muzaffargarh",
+        "province": "Punjab",
+        "lat": 30.07,
+        "lon": 71.19
+      },
+      {
+        "name": "Dera Ghazi Khan",
+        "district": "Dera Ghazi Khan",
+        "province": "Punjab",
+        "lat": 30.05,
+        "lon": 70.64
+      },
+      {
+        "name": "Attock",
+        "district": "Attock",
+        "province": "Punjab",
+        "lat": 33.77,
+        "lon": 72.36
+      },
+      {
+        "name": "Rajanpur",
+        "district": "Rajanpur",
+        "province": "Punjab",
+        "lat": 29.1,
+        "lon": 70.33
+      },
+      {
+        "name": "Bhakkar",
+        "district": "Bhakkar",
+        "province": "Punjab",
+        "lat": 31.63,
+        "lon": 71.06
+      },
+      {
+        "name": "Nowshera",
+        "district": "Nowshera",
+        "province": "Khyber Pakhtunkhwa",
+        "lat": 34.02,
+        "lon": 71.98
+      },
+      {
+        "name": "Chakwal",
+        "district": "Chakwal",
+        "province": "Punjab",
+        "lat": 32.93,
+        "lon": 72.86
+      }
+    ],
+    "title": "A Flood-Mapping U-Net Tested on a Country It Never Saw: Pakistan and Ten Others",
+    "description": "Deep-learning flood maps are usually scored on images from the places they were trained on. Here a U-Net for Sentinel-1 radar was trained on hand-labelled floods from ten countries and tested on Pakistan's 28 Sen1Floods11 chips, then the test was repeated with each of the 11 countries held out. Radar thresholds tuned on the same training data are scored beside it.",
+    "highlights": [
+      "On Pakistan the U-Net reaches an IoU of 0.31 to 0.33 over three seeds, against 0.24 for the best tuned threshold; its lead over that threshold is not certain in two of three seeds",
+      "IoU falls from 0.65 on validation chips from the training countries to 0.31 on Pakistan; with each country held out in turn, Pakistan and Somalia lose the most (0.34) and four countries gain",
+      "Across all 11 countries the U-Net scores above both tuned thresholds every time (median IoU 0.52 against 0.49), with a lead clear of zero in 7 of 11",
+      "One Mianwali chip holds 43% of Pakistan's labelled water and the network finds only 15 to 27% of it; results are reported with and without it",
+      "Found a defect in Sen1Floods11: 161,510 labelled pixels have no radar value behind them, one Paraguay chip entirely; they are excluded and counted per country"
+    ],
+    "basis": [
+      "Pakistan is one Sentinel-1 date (28 June 2017) and 28 chips, so the intervals are wide and say nothing about the 2010 or 2022 floods.",
+      "Chips from one scene are not independent, so the bootstrap intervals are probably too narrow.",
+      "The labels include rivers and reservoirs, so this measures water mapping, not flood extent alone.",
+      "The network sees only VV and VH: no elevation, no pre-flood image. The thresholds have no speckle filter.",
+      "The 11-country runs use one seed each, and seeds differ by about 0.02 in IoU."
+    ],
+    "repoUrl": "https://github.com/moosarazauaf/pakistan-flood-unet",
+    "liveUrl": "",
+    "image": "img/projects/flood-unet-countries.webp",
+    "gallery": [
+      {
+        "src": "img/projects/flood-unet-countries.webp",
+        "caption": "Water IoU on each country when it is held out of training, U-Net against tuned thresholds"
+      },
+      {
+        "src": "img/projects/flood-unet-pakistan.webp",
+        "caption": "IoU on the 28 held-out Pakistan chips by method, with 95% bootstrap intervals"
+      },
+      {
+        "src": "img/projects/flood-unet-chips.webp",
+        "caption": "Four Pakistan chips: radar, hand label, Otsu and U-Net"
+      }
+    ],
+    "tags": [
+      "Sentinel-1 SAR",
+      "Sen1Floods11",
+      "U-Net",
+      "Deep learning",
+      "Domain shift",
+      "Flood mapping",
+      "Bootstrap",
+      "PyTorch",
+      "Python"
+    ],
+    "metrics": [
+      {
+        "value": "0.31 vs 0.24",
+        "label": "IoU on Pakistan, U-Net and tuned threshold"
+      },
+      {
+        "value": "0.65 to 0.31",
+        "label": "IoU, validation to unseen Pakistan"
+      },
+      {
+        "value": "7 of 11",
+        "label": "countries with a clear lead over thresholds"
+      }
+    ],
+    "theme": "Floods",
+    "short": "Flood U-Net on unseen Pakistan",
+    "finding": "A Sentinel-1 flood U-Net halves its skill on Pakistan, a country it never saw, and only just beats a tuned radar threshold there. Pakistan is one of the two hardest of 11 countries.",
+    "evidence": "Sen1Floods11 hand labels, 446 Sentinel-1 chips from 11 countries; 28 Pakistan chips from 28 June 2017",
+    "check": "Pakistan held out entirely, three seeds, leave-one-country-out over all 11 countries, thresholds tuned on the same training data, paired bootstrap over chips."
   }
 ]
