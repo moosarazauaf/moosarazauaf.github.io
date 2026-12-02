@@ -1442,7 +1442,7 @@
     "gallery": [
       {
         "src": "img/projects/quetta-insar-map.webp",
-        "caption": "Vertical velocity of the Quetta valley from two interferogram networks; grey has no valid data"
+        "caption": "Vertical velocity of the Quetta valley from two interferogram networks; grey has no valid data, the ring marks the fastest point"
       },
       {
         "src": "img/projects/quetta-insar-gps.webp",
