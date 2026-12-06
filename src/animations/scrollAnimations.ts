@@ -46,6 +46,7 @@ export function startSceneTracker(onStage: (stage: number, key: SceneKey) => voi
   let spans: Span[] = [];
   let lastTone = -1;
   let lastStage = -1;
+  let lastKey: SceneKey | null = null;
   const root = document.documentElement;
 
   const measure = () => {
@@ -122,8 +123,11 @@ export function startSceneTracker(onStage: (stage: number, key: SceneKey) => voi
     const key = activeAt(y);
     scene.active = key;
     const stage = STAGE[key];
-    if (stage !== lastStage) {
+    // Report every section change, not only stage changes: about/contact and projects/software
+    // share a stage, so the header link would otherwise stay on the earlier section.
+    if (stage !== lastStage || key !== lastKey) {
       lastStage = stage;
+      lastKey = key;
       scene.stage = stage;
       onStage(stage, key);
     }

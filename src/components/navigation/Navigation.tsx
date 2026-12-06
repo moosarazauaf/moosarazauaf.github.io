@@ -24,8 +24,8 @@ const LINKS: { href: string; label: string; on: SceneKey[] }[] = [
  * The fixed frame around the page: name on the left and, on a wide screen,
  * the sections as plain links with the current one marked, so nobody has to
  * scroll the whole page or open a menu to find the publications. Narrow
- * screens get the menu button instead. Drawn in difference blend so it reads
- * over any section.
+ * screens get the menu button instead. Sits on a translucent bar in the
+ * colours of the section beneath it, so it reads over any section.
  */
 export function Navigation({ menuOpen, onMenu, active }: Props) {
   return (

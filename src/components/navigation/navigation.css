@@ -5,10 +5,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--s1) var(--gutter);
-  color: #f4f1ea;
-  mix-blend-mode: difference;
+  padding: var(--s0) var(--gutter);
+  /* A solid bar in the colours of the section under it: a blended header without a backdrop
+     printed its letters on top of body text when the page scrolled beneath it. */
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+  transition: background-color var(--t-m) var(--ease), color var(--t-m) var(--ease);
   pointer-events: none;
+}
+/* Over the open (dark) menu the bar disappears and the text turns light. */
+.nav:has(.nav-menu.is-open) {
+  color: var(--paper);
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .nav > * {
   pointer-events: auto;
