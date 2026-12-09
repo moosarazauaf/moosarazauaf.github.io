@@ -161,6 +161,9 @@ def study_map(name, panels, legend, extent, png, outline=None, credit="", grid=0
 
     side = n == 1 and right - left - w > 90  # a single panel leaves room for a side column
     xs = left + w + 16
+    # With a side column, keep the locator and north arrow inside it instead of at the page edge,
+    # which left a wide empty band the export crop could not remove.
+    colr = min(right, xs + 88) if side else right
     y0 = top if side else top + h + 9
     lg = QgsLayoutItemLegend(lay)
     lg.setLinkedMap(maps[-1])
@@ -192,13 +195,13 @@ def study_map(name, panels, legend, extent, png, outline=None, credit="", grid=0
     lg.attemptMove(QgsLayoutPoint(xs if side else left, y0, QgsUnitTypes.LayoutMillimeters))
     lg.adjustBoxSize()
 
-    xr = right
+    xr = colr
     if locator:
         prov = vector(PROVINCES, "Pakistan provinces", stroke="#8f928c", width=0.12, fill="236,233,224,255")
         loc = QgsLayoutItemMap(lay)
         lay.addLayoutItem(loc)
         lw, lh = 30, 30
-        loc.attemptMove(QgsLayoutPoint(right - lw, top + h - lh if side else y0, QgsUnitTypes.LayoutMillimeters))
+        loc.attemptMove(QgsLayoutPoint(colr - lw, top + h - lh if side else y0, QgsUnitTypes.LayoutMillimeters))
         loc.attemptResize(QgsLayoutSize(lw, lh, QgsUnitTypes.LayoutMillimeters))
         loc.setCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
         box = QgsVectorLayer("Polygon?crs=EPSG:4326", f"{name} locator box", "memory")
@@ -213,7 +216,7 @@ def study_map(name, panels, legend, extent, png, outline=None, credit="", grid=0
         loc.setFrameEnabled(True)
         loc.setFrameStrokeWidth(QgsLayoutMeasurement(0.25))
         loc.setBackgroundColor(QColor("#f7f9fa"))
-        xr = right - lw - 8
+        xr = colr - lw - 8
 
     na = QgsLayoutItemPicture(lay)
     na.setPicturePath(":/images/north_arrows/layout_default_north_arrow.svg")
@@ -237,7 +240,7 @@ def study_map(name, panels, legend, extent, png, outline=None, credit="", grid=0
     sb.attemptMove(QgsLayoutPoint(xs if side else xr - 14 - sb.rect().width(), top + h - 9 if side else y0 + 3, QgsUnitTypes.LayoutMillimeters))
 
     if credit:
-        _label(lay, credit, left, top + h + 8 if side else y0 + credit_gap, 6.5, "#555555", w=right - left)
+        _label(lay, credit, left, top + h + 8 if side else y0 + credit_gap, 6.5, "#555555", w=colr - left)
 
     s = QgsLayoutExporter.ImageExportSettings()
     s.dpi = 300
