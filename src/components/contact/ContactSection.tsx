@@ -81,6 +81,7 @@ export function ContactSection() {
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <span>Every study linked here is open source · Last updated {__BUILD_DATE__}</span>
           {analyticsOn() && <span>Visits are counted without cookies or personal data</span>}
+          <a href="/studies/">All studies as plain pages</a>
           <a href="/classic/">Classic version of this site</a>
         </footer>
       </div>

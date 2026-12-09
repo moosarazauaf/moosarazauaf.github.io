@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowRight, ArrowUpRight, Check, Copy, FolderGit2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, FileText, FolderGit2, X } from "lucide-react";
 import { expandFrom } from "../../animations/projectAnimations";
 import { FEATURED, FEATURED_COVER, THEME_COLOR, bySlug, linkedStudies, projects, splitTags } from "../../data/projects";
 import { publications } from "../../data/publications";
@@ -72,7 +72,7 @@ export function ProjectOverlay({ slug, onClose, onOpen }: Props) {
   const hero = cover ? FEATURED_COVER : p.image;
   const gallery = (p.gallery ?? []).filter((g) => g.src !== hero);
   // The year the work was released: the last year of its period.
-  const citation = `Raza, M. M. (${p.year.slice(-4)}). ${p.title} ${p.repoUrl ? `[Code and data]. GitHub. ${p.repoUrl}` : `[Study]. https://moosarazauaf.github.io/#project/${p.slug}`}`;
+  const citation = `Raza, M. M. (${p.year.slice(-4)}). ${p.title} ${p.repoUrl ? `[Code and data]. GitHub. ${p.repoUrl}` : `[Study]. https://moosarazauaf.github.io/studies/${p.slug}/`}`;
   const copyCitation = async () => {
     try {
       await navigator.clipboard.writeText(citation);
@@ -189,6 +189,9 @@ export function ProjectOverlay({ slug, onClose, onOpen }: Props) {
                 <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
               </a>
             )}
+            <a className="ov-link" href={`/studies/${p.slug}/`} data-cursor="OPEN">
+              <FileText size={16} strokeWidth={1.5} aria-hidden="true" /> Study page to share
+            </a>
             {p.liveUrl && (
               <a className="ov-link" href={p.liveUrl} target="_blank" rel="noopener" data-cursor="OPEN">
                 Live app <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
