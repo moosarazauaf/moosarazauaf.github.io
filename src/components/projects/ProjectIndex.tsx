@@ -21,7 +21,7 @@ export function ProjectIndex({ onOpen }: { onOpen: (slug: string) => void }) {
       <div className="pindex-head">
         <div>
           <p className="meta">Table 1</p>
-          <h3 className="h3">The eighteen studies: data, validation and result</h3>
+          <h3 className="h3">The nineteen studies: data, validation and result</h3>
         </div>
         <div className="pindex-filters" role="group" aria-label="Filter the studies by theme">
           {THEMES.map((t) => (
@@ -42,7 +42,7 @@ export function ProjectIndex({ onOpen }: { onOpen: (slug: string) => void }) {
 
       <table className="ptable">
         <caption className="visually-hidden">
-          The eighteen studies, with the data each is built on, how each result was checked, and its headline result.
+          The nineteen studies, with the data each is built on, how each result was checked, and its headline result.
         </caption>
         <thead>
           <tr className="meta">

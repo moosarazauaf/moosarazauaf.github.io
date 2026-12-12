@@ -32,6 +32,8 @@ export interface Project {
   year: string;
   place: Place;
   sites: Site[];
+  /** Set only for a study outside Pakistan: it is listed everywhere but kept off the Pakistan district map. */
+  country?: string;
   title: string;
   short: string;
   theme: string;

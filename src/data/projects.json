@@ -1491,5 +1491,84 @@
     "finding": "Quetta's centre is sinking 12 to 19 cm a year, and the rate an InSAR study reports depends on which interferograms it combines: year-long pairs see half the motion and the default mix masks the fastest ground.",
     "evidence": "COMET LiCSAR interferograms 2019 to 2025, ascending and descending (713 pairs); GPS and GNSS from Kakar et al. 2020 and 2024; Open Buildings v3; OSM roads; GRACE",
     "check": "Two interferogram networks compared, single-pair rates without inversion, five GPS stations and one GNSS rate, velocity against elevation over stable bedrock."
+  },
+  {
+    "slug": "harz-drought-dieback",
+    "kind": "Research project",
+    "year": "2026",
+    "country": "Germany",
+    "place": {
+      "name": "Harz, Germany",
+      "lat": 51.75,
+      "lon": 10.8
+    },
+    "sites": [],
+    "title": "Drought Dieback in the Harz, 2018 to 2021: Sentinel-2, Random Forest, and Two References That Disagree",
+    "description": "The 2018 to 2020 droughts and the bark beetles that followed killed spruce across central Germany, and the Harz was among the worst hit. This study maps canopy decline from Sentinel-2 by comparing summer 2017 with summer 2021, using NDVI, NDMI and red-edge indices in a Random Forest, then checks the map against its own Hansen labels and against an independent German map from DLR.",
+    "highlights": [
+      "About 67,000 ha of the Harz's 169,100 ha of forest lost canopy between summer 2017 and summer 2021, including 64% of the coniferous forest",
+      "Under 5 km spatially blocked cross-validation the Random Forest reaches F1 = 0.873; a single NDMI threshold reaches 0.848, so the model's gain is real but small (0.026, paired 95% interval 0.016 to 0.036)",
+      "Against the independent DLR canopy-loss map, agreement drops to F1 = 0.70; Hansen itself scores 0.74, so the model is about as good as the labels it learned from",
+      "Of the 27,724 ha mapped as loss here but not by DLR, most are explained by timing (Hansen loss in 2021, after DLR ends, or stands already dying that Hansen records only in 2022 or later); only 18% have no support in either reference",
+      "It works in spruce (F1 0.72 against DLR) and fails in broadleaf forest (0.51), where drought shows as thinning crowns rather than dead stands"
+    ],
+    "basis": [
+      "Hansen loss is not ground truth: the model learned Hansen's definition and timing of loss, and there are no field plots.",
+      "The references cover different windows: DLR runs to April 2021, Hansen to December 2021, the after image is June to September 2021.",
+      "The training sample is balanced while decline covers about 35% of the forest, so cross-validated precision is flattered; over the whole map against Hansen, precision is 0.81 and recall 0.90.",
+      "One before and one after summer: regrowth or loss between them is seen only as the net change.",
+      "Forest types come from Corine 2018 at 100 m, so the type breakdown is approximate at stand edges."
+    ],
+    "repoUrl": "https://github.com/moosarazauaf/harz-drought-dieback",
+    "liveUrl": "",
+    "image": "img/projects/harz-dieback-maps.webp",
+    "gallery": [
+      {
+        "src": "img/projects/harz-dieback-maps.webp",
+        "caption": "Canopy decline in the Harz from this study, Hansen and DLR, and where this study and DLR disagree"
+      },
+      {
+        "src": "img/projects/harz-dieback-accuracy.webp",
+        "caption": "Accuracy against Hansen and against the independent DLR map, and what Hansen says where this study and DLR disagree"
+      },
+      {
+        "src": "img/projects/harz-dieback-timeseries.webp",
+        "caption": "Summer NDMI, NDVI and red-edge NDRE, 2017 to 2023, for declining and stable forest"
+      },
+      {
+        "src": "img/projects/harz-dieback-failures.webp",
+        "caption": "Where the classes overlap, and agreement with DLR by forest type"
+      }
+    ],
+    "tags": [
+      "Sentinel-2",
+      "Hansen GFC",
+      "Random Forest",
+      "Forest dieback",
+      "Drought",
+      "Red-edge indices",
+      "Spatial cross-validation",
+      "Google Earth Engine",
+      "Python"
+    ],
+    "metrics": [
+      {
+        "value": "67,000 ha",
+        "label": "canopy decline, 40% of the forest"
+      },
+      {
+        "value": "0.873 vs 0.848",
+        "label": "F1, Random Forest and one NDMI threshold"
+      },
+      {
+        "value": "0.70 vs 0.74",
+        "label": "F1 against DLR, this study and Hansen"
+      }
+    ],
+    "theme": "Forests & fire",
+    "short": "Harz drought dieback",
+    "finding": "Drought and bark beetles cost the Harz about 40% of its forest canopy between 2017 and 2021. A Random Forest maps it only slightly better than one moisture index, and agrees with an independent German map about as well as its own training labels do.",
+    "evidence": "Sentinel-2 L2A summers 2017 and 2021 with Cloud Score+; Hansen GFC v1.13; DLR Tree Canopy Cover Loss 2018 to 2021; Corine 2018; Copernicus DEM",
+    "check": "5 km spatially blocked cross-validation against Hansen, a one-index baseline, and a pixel comparison with the independent DLR canopy-loss map over 157,312 ha."
   }
 ]

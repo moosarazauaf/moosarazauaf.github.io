@@ -45,6 +45,7 @@ const DATASETS = new Set([
   "GRDC-Caravan",
   "GEDI lidar",
   "Sen1Floods11",
+  "Hansen GFC",
   "COMET LiCSAR",
   "Open Buildings",
   "GRACE",

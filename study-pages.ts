@@ -89,7 +89,7 @@ ${o.body}
 
 function studyPage(p: Study) {
   const path = `/studies/${p.slug}/`;
-  const where = p.sites.length ? p.sites.map((s) => s.district + ", " + s.province) : ["All of Pakistan"];
+  const where = p.sites.length ? p.sites.map((s) => s.district + ", " + s.province) : [p.country ? p.place.name : "All of Pakistan"];
   const desc = clip(p.finding, 158);
   const gallery = p.gallery ?? [];
   const figures = gallery
@@ -158,15 +158,16 @@ ${figures || `<figure><img src="/${esc(p.image)}" alt="${esc(p.short)}" decoding
   };
   // Search results show about 60 characters: the full title when it fits, else the short name and place.
   const named = p.short.toLowerCase().includes(p.place.name.split(/[ ,']/)[0].toLowerCase());
-  const base = p.title.length <= 60 ? p.title : named ? p.short : clip(`${p.short}, ${p.place.name}`, 60);
+  const base = p.title.length <= 60 ? p.title : named ? (p.country ? `${p.short}, ${p.country}` : p.short) : clip(`${p.short}, ${p.place.name}`, 60);
   const title = base.length + 13 <= 66 ? `${base} | Moosa Raza` : base;
   return page({ title, desc, path, image: p.image, ld: data, body });
 }
 
 function indexPage(list: Study[]) {
+  const countries = [...new Set(list.map((p) => p.country ?? "Pakistan"))].join(" and ");
   const path = "/studies/";
-  const body = `<p class="meta">Earth observation studies · Pakistan</p>
-<h1>${list.length} open studies on floods, drought, land change, forests and water in Pakistan</h1>
+  const body = `<p class="meta">Earth observation studies · ${esc(countries)}</p>
+<h1>${list.length} open studies on floods, drought, land change, forests and water in ${esc(countries)}</h1>
 <p>Each study is built from satellite data end to end, scored on data it was not fitted to, and published with its code. The <a href="/">interactive site</a> maps them by district.</p>
 <ul class="list">${list
     .map((p) => `<li><p class="meta">${esc(p.theme)} · ${esc(p.place.name)}</p><h2><a href="/studies/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.finding)}</p></li>`)
@@ -183,8 +184,8 @@ function indexPage(list: Study[]) {
     },
   };
   return page({
-    title: `Earth observation studies of Pakistan | ${AUTHOR}`,
-    desc: `${list.length} open remote sensing studies of Pakistan: floods, drought, soil moisture, land and carbon change, forests, rivers and subsidence, with code.`,
+    title: `Earth observation studies of ${countries} | ${AUTHOR}`,
+    desc: `${list.length} open remote sensing studies of ${countries}: floods, drought, soil moisture, land and carbon change, forests, rivers and subsidence, with code.`,
     path,
     ld: data,
     body,

@@ -14,7 +14,9 @@ type District = Feature<Geometry, DistrictProps>;
 
 const W = 760;
 const H = 820;
-const THEMES = ["All", ...new Set(projects.map((p) => p.theme))];
+/** The atlas is a map of Pakistan, so it holds only the studies done there. */
+const PK = projects.filter((p) => !p.country);
+const THEMES = ["All", ...new Set(PK.map((p) => p.theme))];
 const LEVELS = ["No studies", "1 study", "2 studies", "3 to 5 studies", "6 or more studies"];
 const level = (n: number) => (n <= 2 ? n : n <= 5 ? 3 : 4);
 const plural = (n: number) => `${n} ${n === 1 ? "study" : "studies"}`;
@@ -51,7 +53,7 @@ export function StudyAtlas({ onOpen }: { onOpen: (slug: string) => void }) {
   }, []);
 
   const { byDistrict, national, shown } = useMemo(() => {
-    const shown = projects.filter((p) => theme === "All" || p.theme === theme);
+    const shown = PK.filter((p) => theme === "All" || p.theme === theme);
     const byDistrict = new Map<string, Project[]>();
     for (const p of shown)
       for (const d of new Set(p.sites.map((s) => s.district))) byDistrict.set(d, [...(byDistrict.get(d) ?? []), p]);
@@ -131,7 +133,7 @@ export function StudyAtlas({ onOpen }: { onOpen: (slug: string) => void }) {
           <button key={t} type="button" className={`chip ${t === theme ? "is-on" : ""}`} aria-pressed={t === theme} onClick={() => setTheme(t)}>
             {t !== "All" && <i className="theme-dot" style={{ background: THEME_COLOR[t] }} aria-hidden="true" />}
             {t}
-            <span className="chip-n num">{t === "All" ? projects.length : projects.filter((p) => p.theme === t).length}</span>
+            <span className="chip-n num">{t === "All" ? PK.length : PK.filter((p) => p.theme === t).length}</span>
           </button>
         ))}
       </div>
