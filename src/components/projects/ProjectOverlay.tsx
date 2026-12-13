@@ -136,6 +136,21 @@ export function ProjectOverlay({ slug, onClose, onOpen }: Props) {
               </li>
             ))}
           </ul>
+          {p.methods && p.methods.length > 0 && (
+            <>
+              <h3 className="meta ov-sub">Methods</h3>
+              <dl className="ov-methods">
+                {p.methods.map((m) => (
+                  <div key={m.label}>
+                    <dt className="meta">{m.label}</dt>
+                    <dd>
+                      <Abbr>{m.text}</Abbr>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
           <h3 className="meta ov-sub">How the result was checked</h3>
           <p className="ov-check">
             <Abbr>{p.check}</Abbr>

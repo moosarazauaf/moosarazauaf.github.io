@@ -47,6 +47,8 @@ export interface Project {
   highlights: string[];
   /** Assumptions, validation design, sensitivity and limits behind the result. */
   basis?: string[];
+  /** Preprocessing and model settings, a few labelled lines for readers who will not open the code. */
+  methods?: { label: string; text: string }[];
   repoUrl: string;
   liveUrl: string;
   image: string;

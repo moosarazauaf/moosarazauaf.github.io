@@ -12,7 +12,7 @@ const SITE = "https://moosarazauaf.github.io";
 const AUTHOR = "Muhammad Moosa Raza";
 const ORCID = "https://orcid.org/0009-0009-1215-2021";
 
-type Study = (typeof projects)[number] & { basis?: string[] };
+type Study = (typeof projects)[number] & { basis?: string[]; methods?: { label: string; text: string }[] };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -39,6 +39,7 @@ h2{font-size:1.15rem;margin:2.2rem 0 .6rem}
 figure{margin:1.6rem 0}img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
 figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;margin:1.4rem 0}
+.methods{border:1px solid var(--line);border-radius:6px;padding:.4rem 1rem;margin:0}.methods dt{font:600 .78rem/1.5 ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}.methods dd{margin:0 0 .4rem}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem}
 .list{padding:0;list-style:none}.list li{border-top:1px solid var(--line);padding:1rem 0}.list li:last-child{border-bottom:1px solid var(--line)}
 .list h2{margin:.2rem 0 .3rem;font-size:1.1rem}.list p{margin:.2rem 0;color:var(--muted)}
@@ -103,6 +104,7 @@ function studyPage(p: Study) {
 <div class="cta"><a href="${esc(p.repoUrl)}">Code and data on GitHub</a>${p.liveUrl ? `<a href="${esc(p.liveUrl)}">Live app</a>` : ""}<a href="/#project/${p.slug}">Open in the interactive site</a></div>
 <h2>The study</h2>
 <p>${esc(p.description)}</p>
+${p.methods?.length ? `<h2>Methods</h2>\n<dl class="methods">${p.methods.map((m) => `<dt>${esc(m.label)}</dt><dd>${esc(m.text)}</dd>`).join("")}</dl>` : ""}
 <h2>Results</h2>
 <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
 ${p.basis?.length ? `<h2>Limits</h2>\n<ul>${p.basis.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}

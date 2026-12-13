@@ -143,6 +143,22 @@
 .ov-cite-copy:hover {
   color: var(--accent-ink);
 }
+.ov-methods {
+  margin: 0;
+  display: grid;
+  gap: var(--s0);
+  max-width: var(--measure);
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.ov-methods dt {
+  margin-bottom: 0.15rem;
+}
+.ov-methods dd {
+  margin: 0;
+}
 .ov-basis {
   margin: 0;
   padding: 0 0 0 var(--s1);
