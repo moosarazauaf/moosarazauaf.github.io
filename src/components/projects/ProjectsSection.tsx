@@ -62,10 +62,10 @@ export function ProjectsSection({ onOpen }: { onOpen: (slug: string) => void }) 
           <div className="directions-head">
             <p className="meta">Next</p>
             <h3 id="directions-title" className="h3">
-              Questions the work is pointing at
+              What I want to work on next
             </h3>
             <p className="body">
-              Not started, and not claimed as results. These are where I would take the methods above in a PhD.
+              I have not started these, so there are no results here yet. They are what I would like to do in a PhD.
             </p>
           </div>
           <ol className="directions-list">

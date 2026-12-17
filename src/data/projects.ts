@@ -13,10 +13,10 @@ export const FEATURED_TITLE = "Long-term land-cover change and carbon stock esti
 /** Its cover: the district's land cover, epoch by epoch, in one strip. */
 export const FEATURED_COVER = "img/hero-lahore-1920.webp";
 export const SELECTED = [
-  "layyah-flood-monitor",
+  "kp-forest-biomass",
+  "quetta-insar-subsidence",
   "pakistan-lulc-carbon",
-  "layyah-s1-flood-detection",
-  "tharparkar-spi-drought",
+  "harz-drought-dieback",
 ];
 
 /** One colour per study theme, drawn from what the theme is about. Always
@@ -96,22 +96,32 @@ export function sensorUse(): { name: string; count: number }[] {
  *  everywhere they appear, and never counted as studies. */
 export const directions: Direction[] = [
   {
+    id: "biomass-change",
+    kind: "Research direction",
+    title: "Biomass change, not just biomass stock",
+    question:
+      "My KP estimate is a stock at one date. Can repeat GEDI shots and Sentinel-1 show how much carbon those forests lose and regain from year to year, and catch losses like Sherani that the global forest-loss maps missed?",
+    buildsOn: ["kp-forest-biomass", "sherani-chilgoza-fire", "harz-drought-dieback"],
+    methods: ["GEDI time series", "Radar backscatter change", "Blocked spatial validation"],
+    data: ["GEDI L4A", "Sentinel-1", "Sentinel-2"],
+  },
+  {
     id: "geotechnics",
     kind: "Research direction",
-    title: "Remote sensing and AI for geotechnical hazards",
+    title: "Landslides in the northern mountains",
     question:
-      "Can the event-based validation that made the flood susceptibility model trustworthy do the same for slope failure, using radar soil moisture and terrain as predictors?",
-    buildsOn: ["layyah-flood-monitor", "layyah-s1-soil-moisture", "layyah-s2-soil-moisture-optram"],
-    methods: ["Event-based susceptibility modelling", "Chronological holdout", "Random Forest"],
+      "Can InSAR deformation, radar soil moisture and terrain predict where slopes fail, if the model is tested on landslides from years it never saw?",
+    buildsOn: ["quetta-insar-subsidence", "layyah-s1-soil-moisture", "layyah-flood-monitor"],
+    methods: ["InSAR time series", "Susceptibility modelling", "Testing on unseen years"],
     data: ["Sentinel-1 SAR", "Digital elevation models", "Landslide inventories"],
   },
   {
     id: "kkh",
     kind: "Research direction",
-    title: "Deformation along the Karakoram Highway",
+    title: "Ground movement along the Karakoram Highway",
     question:
-      "How much of the ground movement along the Karakoram Highway can Sentinel-1 interferometry resolve, and how would you check it without ground instruments on every slope?",
-    buildsOn: ["layyah-s1-speckle-filtering", "layyah-s1-flood-detection"],
+      "Snow, steep slopes and vegetation break radar coherence there, and there are almost no GNSS stations. How much of the movement can Sentinel-1 actually measure, and how would you check it?",
+    buildsOn: ["quetta-insar-subsidence", "layyah-s1-speckle-filtering"],
     methods: ["InSAR time series", "Coherence analysis", "Independent validation design"],
     data: ["Sentinel-1 SLC", "GNSS where available"],
   },

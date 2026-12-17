@@ -2,12 +2,12 @@
   "name": "Muhammad Moosa Raza",
   "role": "Earth Observation Researcher",
   "affiliation": "M.Sc. Ecology & Nature Management, RUDN University",
-  "tagline": "Remote sensing for floods, drought and land change, built so the numbers can be checked",
+  "tagline": "Forest carbon, land change and ground deformation from satellites, with the code and data public",
   "location": "Layyah, Pakistan",
   "email": "moosarazauaf@gmail.com",
   "availability": {
     "status": "Seeking a PhD position for 2027",
-    "detail": "Open to positions in remote sensing, hydrology, land-system science and climate risk. Happy to discuss how this work could extend what your group is already doing."
+    "detail": "I am looking for PhD positions in land carbon, forest remote sensing and InSAR. I can also bring the flood and drought work if your group needs it."
   },
   "social": {
     "github": "https://github.com/moosarazauaf",
@@ -62,46 +62,46 @@
   },
   "researchInterests": [
     {
-      "icon": "wave",
-      "title": "Floods & hydrological extremes",
-      "description": "SAR inundation mapping and event-based susceptibility modelling.",
-      "theme": "Floods"
-    },
-    {
-      "icon": "sun",
-      "title": "Drought & agricultural water",
-      "description": "Indices and soil moisture retrieval in irrigated semi-arid systems.",
-      "theme": "Drought & soil moisture"
+      "icon": "leaf",
+      "title": "Forest carbon & biomass",
+      "description": "Biomass from GEDI lidar, and what fire and drought take out of a forest.",
+      "theme": "Forests & fire"
     },
     {
       "icon": "leaf",
-      "title": "Land change & ecosystem carbon",
-      "description": "Multi-decadal land dynamics and the carbon cost of urban growth.",
+      "title": "Land change & carbon",
+      "description": "Thirty years of land cover and the carbon that went with it.",
       "theme": "Land change & carbon"
     },
     {
       "icon": "check",
-      "title": "Measurement validity",
-      "description": "What makes an Earth observation number trustworthy enough to act on.",
-      "section": "audit"
+      "title": "Ground deformation",
+      "description": "Sentinel-1 InSAR for subsidence now, slopes and landslides next.",
+      "theme": "SAR methods"
+    },
+    {
+      "icon": "wave",
+      "title": "Floods & drought",
+      "description": "Where I started, and where I learned to test models on events they never saw.",
+      "theme": "Floods"
     }
   ],
   "approach": [
     {
-      "title": "Validate against time",
-      "description": "Chronological holdout, so a model is always scored on events it has never seen."
+      "title": "Test on what the model never saw",
+      "description": "I split by year or by place, never at random. The flood model and the biomass model were both scored that way."
     },
     {
-      "title": "Cross-check the sensor",
-      "description": "Radar against optical, retrieval against reanalysis. Two independent measurements agreeing beats one high score."
+      "title": "Check one source against another",
+      "description": "Radar against optical, my map against a published one. In the Harz two reference maps disagreed, so I report both."
     },
     {
-      "title": "Say what the result rests on",
-      "description": "Every number comes with the assumption behind it and the range it sits in."
+      "title": "Give the range, not just the number",
+      "description": "151 Tg on its own says little. 124 to 178 tells you how far to trust it."
     },
     {
-      "title": "Ship the code",
-      "description": "Every study public, with training data, GIS exports and a written account of how it was built."
+      "title": "Put the code online",
+      "description": "Every study has its code, data and a write-up on GitHub. If I got something wrong, anyone can find it."
     }
   ],
   "coreCompetencies": [
