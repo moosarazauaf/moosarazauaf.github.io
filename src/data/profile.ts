@@ -28,7 +28,7 @@ export const copy = {
   dataIntro:
     "Between 2000 and 2022, Lahore lost more carbon per hectare than any other district in Pakistan. This is real output from my national land and carbon account. Choose a layer.",
   aboutLead:
-    "I measure floods, drought and land change from satellites, and I build each measurement so that someone else can check it.",
+    "I measure forest carbon, land change and ground deformation from satellites, and I build each measurement so that someone else can check it.",
   contactLead:
     "If your group measures water, land or ground from orbit, I would like to hear what you are working on, and to tell you how I would test it.",
   /** Credit for the data the studies are built on. */

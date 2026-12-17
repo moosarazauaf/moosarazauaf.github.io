@@ -16,9 +16,9 @@
   },
   "photo": "img/profile.webp",
   "about": [
-    "I measure floods, drought and land change from satellites, mostly over Pakistan. Nineteen studies so far, each one designed, built and published end to end: study areas chosen by measurement, models scored on years they never saw, and the code, training data and GIS exports released so the work can be taken apart by anyone who wants to.",
-    "The results I care most about are the ones that hold up under a second look. A flood susceptibility model that scores 0.962 on events it was never trained on. A national carbon account traceable to the pixel. A 44-year drought record that independently recovers the droughts and floods Pakistan actually had.",
-    "A PhD is where I want to take this further: building Earth observation measurements that are trustworthy enough to act on, and turning them into tools that people working on water and climate risk can use."
+    "Most of my work is about the land carbon cycle as satellites see it. I have estimated the above-ground biomass of the Himalayan forests of northern Khyber Pakhtunkhwa from GEDI lidar (about 151 Tg, range 124 to 178), built a district-by-district land and carbon account for all of Pakistan at 30 m, traced the carbon cost of Lahore's growth, and mapped forest canopy lost to drought in Germany's Harz and to fire in the chilgoza pine forest of Sherani, Balochistan.",
+    "The second thread is the ground itself. With Sentinel-1 InSAR I measured subsidence in Quetta, where the centre of the valley is sinking by 12 to 19 cm a year, and showed that the rate a study reports changes by a factor of 1.6 depending on which interferograms it combines. Earlier work on floods and drought taught me the habits I keep: test a model where it has never been, and check one sensor against another.",
+    "Nineteen studies so far, each designed, built and published end to end, with the code and data released. In a PhD I want to work on satellite constraints on land carbon and on InSAR measurements of ground deformation, and to make those numbers trustworthy enough to use."
   ],
   "methodsAudit": {
     "items": [
