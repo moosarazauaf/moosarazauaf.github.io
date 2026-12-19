@@ -6,10 +6,10 @@ export const profile = raw as unknown as Profile;
 /** Words for the page that are not facts about the work. Kept here so the
  *  voice can be edited without touching a component. */
 export const copy = {
-  descriptor: ["Earth observation researcher", "Forest carbon", "InSAR", "Remote sensing"],
+  descriptor: ["Earth observation researcher", "Remote sensing", "Geospatial AI", "Environmental change"],
   /** The first thing on the page: what the work is, not who did it. The name
    *  stays in the header and the page title. One line per row. */
-  heroStatement: "I measure forest\ncarbon and sinking\nground from space.",
+  heroStatement: "I measure how\nthe Earth changes,\nfrom space.",
   heroSupport: "Nineteen studies so far, eighteen in Pakistan and one in Germany. The code and data for each one are public, so you can check my numbers.",
   seeking: "Seeking a PhD position, 2027",
   /** The degree behind the work, stated in the first view. */
